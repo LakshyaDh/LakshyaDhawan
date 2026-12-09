@@ -6,7 +6,7 @@
 
 const DATA = {
   email: "ldhawan@torontomu.ca",
-  resume: "assets/Lakshya-Dhawan-Resume.pdf", // drop your resume PDF into /assets with this name
+  resume: "assets/Lakshya_Dhawan.pdf", // drop your resume PDF into /assets with this name
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/lakshya-dhawan" },
     { label: "GitHub",   url: "https://github.com/TODO" }, // TODO
