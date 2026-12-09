@@ -6,11 +6,11 @@
 
 const DATA = {
   email: "ldhawan@torontomu.ca",
-  resume: "assets/Lakshya_Dhawan.pdf", // drop your resume PDF into /assets with this name
+  resume: "assets/Lakshya_Dhawan.pdf", // your resume PDF in /assets
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/lakshya-dhawan" },
-    { label: "GitHub",   url: "https://github.com/TODO" }, // TODO
-    { label: "Resume",   url: "assets/Lakshya-Dhawan-Resume.pdf" },
+    { label: "GitHub",   url: "https://github.com/LakshyaDh" },
+    { label: "Resume",   url: "assets/Lakshya_Dhawan.pdf" },
   ],
 
   heroSub:
@@ -636,3 +636,37 @@ document.addEventListener("keydown", (e) => {
 // Open a project straight from a link like yoursite.com/#glider
 const fromHash = DATA.projects.findIndex((p) => p.id && `#${p.id}` === location.hash);
 if (fromHash > -1) openProject(fromHash);
+
+/* ---------- Resume popup (desktop) ---------- */
+// Phones and tablets don't show PDFs well inside a page, so they just open it in a new tab.
+const resumeModal = $("#resumeModal");
+const isSmallOrTouch = () =>
+  window.matchMedia("(max-width: 860px)").matches || window.matchMedia("(pointer: coarse)").matches;
+
+function openResume() {
+  $("#resumeFrame").src = DATA.resume + "#view=FitH";
+  $("#resumeDownload").href = DATA.resume;
+  $("#resumeNewTab").href = DATA.resume;
+  resumeModal.classList.add("is-open");
+  resumeModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("no-scroll");
+  $("#resumeClose").focus();
+}
+function closeResume() {
+  resumeModal.classList.remove("is-open");
+  resumeModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("no-scroll");
+}
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a");
+  if (!a || a.getAttribute("href") !== DATA.resume || a.hasAttribute("download") || a.id === "resumeNewTab") return;
+  if (isSmallOrTouch()) return; // let it open normally
+  e.preventDefault();
+  openResume();
+});
+$("#resumeClose").onclick = closeResume;
+$("#resumeBackdrop").onclick = closeResume;
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && resumeModal.classList.contains("is-open")) closeResume();
+});

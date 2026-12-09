@@ -365,6 +365,21 @@ body.no-scroll { overflow: hidden; }
   .modal__meta { grid-template-columns: 1fr 1fr; }
 }
 
+/* ---------- RESUME POPUP ---------- */
+.btn--sm { padding: 8px 16px; font-size: 13px; }
+.resume {
+  position: relative; width: min(900px, 100%); height: calc(100vh - 48px);
+  display: flex; flex-direction: column;
+  background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 18px; overflow: hidden;
+  opacity: 0; transform: translateY(20px) scale(.98); transition: opacity .3s, transform .3s;
+}
+.modal.is-open .resume { opacity: 1; transform: none; }
+.resume__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px 12px 22px; border-bottom: 1px solid var(--line); }
+.resume__bar .label { margin: 0; }
+.resume__actions { display: flex; align-items: center; gap: 8px; }
+.resume__close { position: static; }
+.resume__frame { flex: 1; width: 100%; border: 0; background: #fff; }
+
 /* ---------- REVEAL ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
 .reveal.is-in { opacity: 1; transform: none; }

@@ -194,6 +194,22 @@
     </div>
   </div>
 
+  <!-- RESUME POPUP -->
+  <div class="modal modal--resume" id="resumeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Resume">
+    <div class="modal__backdrop" id="resumeBackdrop"></div>
+    <div class="resume">
+      <div class="resume__bar">
+        <span class="label">Resume</span>
+        <div class="resume__actions">
+          <a id="resumeDownload" href="#" download class="btn btn--gold btn--sm">Download</a>
+          <a id="resumeNewTab" href="#" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">Open in new tab</a>
+          <button class="modal__close resume__close" id="resumeClose" aria-label="Close">×</button>
+        </div>
+      </div>
+      <iframe id="resumeFrame" title="Lakshya Dhawan resume" class="resume__frame"></iframe>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
